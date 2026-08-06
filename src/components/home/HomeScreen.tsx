@@ -1,46 +1,72 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { SearchBar } from "@/components/search/SearchBar";
 
 /**
- * First-launch experience, scoped tightly per today's session brief:
- * ONLY the logo, app name, tagline, a centered search bar, small helper
- * text and a keyboard shortcut hint. No file list, sidebar, preview,
- * timeline or filters — those only appear once the user starts typing.
+ * First-launch experience. ONLY the logo, app name, tagline, a centered
+ * hero search bar, and one quiet hint line. No file list, sidebar,
+ * preview, timeline or filters — those only appear once the user starts
+ * typing. Every element reveals in a short, staggered sequence so the
+ * screen feels composed rather than dumped on screen at once.
  */
+
+const container: Variants = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.09, delayChildren: 0.04 },
+  },
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
 export function HomeScreen() {
   return (
     <div className="flex h-full flex-col items-center justify-center px-6">
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
+        variants={container}
+        initial="hidden"
+        animate="show"
         className="flex w-full max-w-xl flex-col items-center"
       >
-        <NiriqWordmark />
+        <motion.div variants={item}>
+          <NiriqWordmark />
+        </motion.div>
 
-        <p className="mt-3 text-[15px] text-text-secondary">
+        <motion.p
+          variants={item}
+          className="mt-4 text-[15px] tracking-wide text-text-secondary"
+        >
           Remember Less. Find More.
-        </p>
+        </motion.p>
 
-        <div className="mt-10 w-full">
+        <motion.div variants={item} className="mt-14 w-full">
           <SearchBar variant="hero" autoFocus />
-        </div>
+        </motion.div>
 
-        <p className="mt-4 text-[13px] text-text-secondary">
-          Start typing a filename to search instantly.
-        </p>
-
-        <div className="mt-1.5 flex items-center gap-1.5 text-[12px] text-text-secondary">
-          <span>Press</span>
-          <kbd className="rounded-sm border border-border bg-surface-secondary px-1.5 py-0.5 font-medium">
-            Ctrl
-          </kbd>
-          <span>+</span>
-          <kbd className="rounded-sm border border-border bg-surface-secondary px-1.5 py-0.5 font-medium">
-            K
-          </kbd>
-          <span>to search from anywhere</span>
-        </div>
+        <motion.div
+          variants={item}
+          className="mt-5 flex items-center gap-2 text-[12.5px] text-text-secondary"
+        >
+          <span>Start typing to search instantly</span>
+          <span aria-hidden="true" className="text-border">
+            ·
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <kbd className="rounded-sm border border-border bg-surface-secondary px-1.5 py-0.5 font-medium text-text-secondary">
+              Ctrl
+            </kbd>
+            <span aria-hidden="true">+</span>
+            <kbd className="rounded-sm border border-border bg-surface-secondary px-1.5 py-0.5 font-medium text-text-secondary">
+              K
+            </kbd>
+          </span>
+        </motion.div>
       </motion.div>
     </div>
   );
@@ -48,13 +74,13 @@ export function HomeScreen() {
 
 function NiriqWordmark() {
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent">
-        <svg width="20" height="20" viewBox="0 0 12 12" fill="none">
+    <div className="flex items-center gap-3.5">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent shadow-[0_6px_16px_rgba(37,99,235,0.22)]">
+        <svg width="22" height="22" viewBox="0 0 12 12" fill="none">
           <path d="M2 10V2h1.4l5.2 6.4V2H10v8H8.6L3.4 3.6V10H2z" fill="white" />
         </svg>
       </div>
-      <span className="text-[26px] font-semibold tracking-tight text-text-primary">
+      <span className="text-[28px] font-semibold tracking-tight text-text-primary">
         Niriq
       </span>
     </div>
