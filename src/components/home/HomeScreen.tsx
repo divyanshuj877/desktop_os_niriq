@@ -40,7 +40,7 @@ export function HomeScreen() {
 
         <motion.p
           variants={item}
-          className="mt-4 text-[15px] tracking-wide text-text-secondary"
+          className="mt-4 text-[14.5px] tracking-normal text-text-secondary"
         >
           Remember Less. Find More.
         </motion.p>
@@ -58,11 +58,13 @@ export function HomeScreen() {
             ·
           </span>
           <span className="inline-flex items-center gap-1">
-            <kbd className="rounded-sm border border-border bg-surface-secondary px-1.5 py-0.5 font-medium text-text-secondary">
+            <kbd className="rounded-[5px] border border-border bg-surface-secondary px-1.5 py-0.5 font-medium tabular-nums text-text-secondary shadow-keycap">
               Ctrl
             </kbd>
-            <span aria-hidden="true">+</span>
-            <kbd className="rounded-sm border border-border bg-surface-secondary px-1.5 py-0.5 font-medium text-text-secondary">
+            <span aria-hidden="true" className="text-border">
+              +
+            </span>
+            <kbd className="rounded-[5px] border border-border bg-surface-secondary px-1.5 py-0.5 font-medium tabular-nums text-text-secondary shadow-keycap">
               K
             </kbd>
           </span>
@@ -74,13 +76,13 @@ export function HomeScreen() {
 
 function NiriqWordmark() {
   return (
-    <div className="flex items-center gap-3.5">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent shadow-[0_6px_16px_rgba(37,99,235,0.22)]">
+    <div className="flex items-center gap-3">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_16px_rgba(37,99,235,0.22)]">
         <svg width="22" height="22" viewBox="0 0 12 12" fill="none">
           <path d="M2 10V2h1.4l5.2 6.4V2H10v8H8.6L3.4 3.6V10H2z" fill="white" />
         </svg>
       </div>
-      <span className="text-[28px] font-semibold tracking-tight text-text-primary">
+      <span className="text-[28px] font-semibold leading-none tracking-[-0.025em] text-text-primary">
         Niriq
       </span>
     </div>
